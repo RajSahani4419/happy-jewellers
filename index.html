@@ -1,105 +1,357 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#92400e">
-<title>Happy Jewellers | Wholesale & Retail Jewellery, Girvi & Billing App</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#92400e">
+<title>Happy Jewellers | Gold & Silver Jewellery, Pawapuri</title>
+<meta name="description" content="Happy Jewellers, Pawapuri Bazar - 18k gold aur silver jewellery, wholesale aur retail. WhatsApp par order karein.">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}body{background:#0f172a;color:#f8fafc;padding-bottom:35px}
-.hdr{background:linear-gradient(135deg,#78350f,#d97706);padding:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.hdr h1{font-size:1.35rem;color:#fff}.hdr p{font-size:0.82rem;color:#fef3c7;margin-top:2px}
-.hdr .addr{font-size:0.75rem;color:#fde68a;margin-top:4px}
-.otag{background:rgba(15,23,42,.85);color:#fbbf24;padding:6px 12px;border-radius:20px;font-size:0.76rem;font-weight:700}
-.wrap{max-width:1050px;margin:auto;padding:14px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:14px}
-.sc{background:#1e293b;padding:12px;border-radius:10px;border-left:4px solid #f59e0b}.sc small{color:#94a3b8;font-size:0.75rem}.sc div{font-size:1.2rem;font-weight:800;color:#fbbf24;margin-top:3px}
-.tabs{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto}.tab{padding:9px 14px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;font-weight:600;cursor:pointer;white-space:nowrap}
-.tab.active{background:#f59e0b;color:#0f172a;border-color:#f59e0b}
-.box{background:#1e293b;padding:15px;border-radius:12px;margin-bottom:14px;border:1px solid #334155}.box h3{color:#fbbf24;margin-bottom:10px;font-size:1rem}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
-.pcard{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:13px;display:flex;flex-direction:column;justify-content:space-between}
-.pcard h4{color:#fff;font-size:0.98rem;margin-bottom:3px}.pcard .spec{color:#94a3b8;font-size:0.8rem;margin-bottom:8px}
-.pprice{color:#22c55e;font-size:1.1rem;font-weight:700}.mrp{color:#64748b;text-decoration:line-through;font-size:0.8rem;margin-left:6px}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px}
-input,select{width:100%;padding:9px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:0.88rem}
-.btn{background:#22c55e;color:#052e16;border:none;padding:10px;border-radius:8px;font-weight:700;cursor:pointer;margin-top:10px;width:100%}
-.btn-wa{background:#25d366;color:#fff;padding:7px 10px;border-radius:6px;text-decoration:none;font-size:0.8rem;font-weight:600;display:inline-block;text-align:center;margin-top:8px}
-.btn-rel{background:#38bdf8;color:#0f172a;border:none;padding:4px 9px;border-radius:6px;font-size:0.75rem;font-weight:700;cursor:pointer;margin-left:4px}
-table{width:100%;border-collapse:collapse;font-size:0.83rem}th,td{padding:9px 7px;text-align:left;border-bottom:1px solid #334155}th{color:#fbbf24}
-.bact{background:#166534;color:#bbf7d0;padding:2px 7px;border-radius:10px;font-size:0.73rem}.bcls{background:#334155;color:#94a3b8;padding:2px 7px;border-radius:10px;font-size:0.73rem}
-.ftr{text-align:center;color:#94a3b8;font-size:0.78rem;margin-top:20px;padding-top:12px;border-top:1px solid #1e293b}
-.hide{display:none}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#0f172a;color:#f8fafc;padding-bottom:90px;line-height:1.45}
+.hide{display:none!important}
+.hdr{background:linear-gradient(135deg,#78350f,#b45309);padding:18px 16px}
+.hdr-in,.wrap{max-width:1050px;margin:auto}
+.hdr h1{font-size:1.5rem}
+.hdr p{color:#fef3c7;font-size:.9rem}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.links a{background:rgba(15,23,42,.75);color:#fde68a;text-decoration:none;padding:9px 14px;border-radius:20px;font-size:.85rem;font-weight:600}
+.wrap{padding:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.sc{background:#1e293b;padding:12px;border-radius:10px;border-left:4px solid #f59e0b}
+.sc small{color:#cbd5e1;font-size:.78rem}
+.sc div{font-size:1.2rem;font-weight:800;color:#fbbf24}
+.tabs,.chips{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px}
+.tab,.chip{padding:10px 16px;border-radius:22px;border:1px solid #475569;background:#1e293b;color:#e2e8f0;font-weight:600;cursor:pointer;white-space:nowrap;font-size:.88rem}
+.tab.active,.chip.active{background:#f59e0b;color:#0f172a;border-color:#f59e0b}
+.box{background:#1e293b;padding:15px;border-radius:14px;margin-bottom:14px;border:1px solid #334155}
+.box h2{color:#fbbf24;margin-bottom:12px;font-size:1.05rem}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+.pcard{background:#0f172a;border:1px solid #334155;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pimg{aspect-ratio:1;background:radial-gradient(circle,#422006,#0f172a);display:flex;align-items:center;justify-content:center;font-size:3.2rem}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.pbody{padding:11px;display:flex;flex-direction:column;flex:1}
+.pbody h3{font-size:.95rem}
+.spec{color:#94a3b8;font-size:.78rem;margin:3px 0 8px;flex:1}
+.pprice{color:#4ade80;font-size:1.1rem;font-weight:700}
+.mrp{color:#94a3b8;text-decoration:line-through;font-size:.78rem;margin-left:6px}
+.btn,.btn-wa,.btn-sm{border:none;border-radius:8px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center;display:inline-block}
+.btn{background:#22c55e;color:#052e16;padding:12px;width:100%;margin-top:10px;font-size:.95rem}
+.btn-wa{background:#25d366;color:#052e16;padding:10px 8px;font-size:.85rem;margin-top:8px}
+.btn-sm{padding:7px 11px;font-size:.78rem;background:#38bdf8;color:#0f172a;margin:4px 4px 0 0}
+.btn-del{background:#f87171}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label{font-size:.78rem;color:#cbd5e1;display:block}
+input,select{width:100%;padding:11px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:16px;margin-top:3px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.83rem;min-width:620px}
+th,td{padding:9px 7px;text-align:left;border-bottom:1px solid #334155;vertical-align:top}
+th{color:#fbbf24}
+.bact,.bcls{padding:2px 8px;border-radius:10px;font-size:.73rem}
+.bact{background:#166534;color:#dcfce7}
+.bcls{background:#334155;color:#cbd5e1}
+.float{position:fixed;right:16px;bottom:16px;background:#25d366;color:#052e16;padding:14px 18px;border-radius:30px;font-weight:800;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.ftr{text-align:center;color:#94a3b8;font-size:.8rem;margin-top:20px;padding-top:14px;border-top:1px solid #334155}
+.link{background:none;border:none;color:#64748b;text-decoration:underline;cursor:pointer;margin-top:10px;padding:8px}
 </style>
 </head>
 <body>
-<div class="hdr">
-<div>
-<h1>💎 Happy Jewellers</h1>
-<p>Jewells that makes you smile 😊 • Wholesale &amp; Retail Showroom</p>
-<div class="addr">📍 Pawapuri Jal Mandir Rd, Pawapuri Bazar, Bihar 803115 | 📞 +91 62047 39784</div>
-</div>
-<span class="otag">Arya Burman • Digital Khata App</span>
-</div>
-<div class="wrap">
-<div class="stats">
-<div class="sc"><small>Active Girvi (गिरवी मूलधन)</small><div id="stG">₹0</div></div>
-<div class="sc"><small>Accrued Interest (कुल ब्याज)</small><div id="stI">₹0</div></div>
-<div class="sc"><small>Total Sales (कुल बिक्री)</small><div id="stS">₹0</div></div>
-<div class="sc"><small>Total Purchase (कुल खरीद)</small><div id="stP">₹0</div></div>
-</div>
-<div class="tabs">
-<button class="tab active" onclick="st('cat',this)">💍 Wholesale &amp; Retail Catalogue</button>
-<button class="tab" onclick="st('girvi',this)">🔒 Girvi Khata (गिरवी)</button>
-<button class="tab" onclick="st('sales',this)">🧾 Sale / Purchase</button>
-<button class="tab" onclick="st('cust',this)">👥 Customer Search</button>
-</div>
-<div id="cat"><div class="box"><h3>✨ Happy Jewellers – Live Customer Catalogue (Wholesale &amp; Retail)</h3><div class="pgrid" id="cGrid"></div></div></div>
-<div id="girvi" class="hide">
-<div class="box"><h3>+ New Girvi Entry (नई गिरवी जमा करें)</h3>
-<div class="fgrid"><input id="gN" placeholder="Customer Name"><input id="gPh" placeholder="Mobile Number"><input id="gIt" placeholder="Jewellery &amp; Weight"><input id="gAm" type="number" placeholder="Girvi Amount (₹)"><input id="gRt" type="number" step="0.1" value="2" placeholder="Interest %"><input id="gDt" type="date"></div>
-<button class="btn" onclick="addG()">Save Girvi Record</button></div>
-<div class="box" style="overflow-x:auto"><h3>Girvi Register (ऑटोमैटिक ब्याज हिसाब)</h3><table><thead><tr><th>Customer</th><th>Item</th><th>Principal</th><th>Date &amp; Rate</th><th>Interest + Total</th><th>Action</th></tr></thead><tbody id="gL"></tbody></table></div>
-</div>
-<div id="sales" class="hide">
-<div class="box"><h3>+ New Sale / Purchase Bill (Wholesale &amp; Retail)</h3>
-<div class="fgrid"><select id="sTp"><option value="Retail Sale">Retail Sale (खुदरा बिक्री)</option><option value="Wholesale Sale">Wholesale Sale (थोक बिक्री)</option><option value="Purchase">Old Gold/Silver Purchase (खरीद)</option></select><input id="sN" placeholder="Customer / Party Name"><input id="sPh" placeholder="Mobile Number"><input id="sIt" placeholder="Item &amp; Weight"><input id="sAm" type="number" placeholder="Bill Amount (₹)"><input id="sDt" type="date"></div>
-<button class="btn" onclick="addS()">Save Bill Record</button></div>
-<div class="box" style="overflow-x:auto"><h3>Sale &amp; Purchase Register</h3><table><thead><tr><th>Type</th><th>Customer</th><th>Item</th><th>Amount</th><th>Date</th><th>Bill</th></tr></thead><tbody id="sL"></tbody></table></div>
-</div>
-<div id="cust" class="hide"><div class="box"><h3>Search Customer History</h3><input id="qS" oninput="ren()" placeholder="Type Customer Name or Mobile..."><div id="cR" style="margin-top:10px"></div></div></div>
-<div class="ftr">Happy Jewellers • Pawapuri Jal Mandir Rd, Pavapuri, Bihar 803115 • WhatsApp: +91 62047 39784</div>
-</div>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <h1>💎 Happy Jewellers</h1>
+    <p>Jewels that make you smile 😊 • Wholesale &amp; Retail Showroom</p>
+    <div class="links">
+      <a href="tel:+916204739784">📞 Call Karein</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Happy+Jewellers+Pawapuri+Jal+Mandir+Road+Bihar+803115" target="_blank" rel="noopener">📍 Rasta Dekhein</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Sirf owner ko dikhega -->
+  <div id="ownerArea" class="hide">
+    <div class="stats">
+      <div class="sc"><small>Active Girvi (गिरवी मूलधन)</small><div id="stG">₹0</div></div>
+      <div class="sc"><small>Active Byaaj (ब्याज)</small><div id="stI">₹0</div></div>
+      <div class="sc"><small>Total Sales (कुल बिक्री)</small><div id="stS">₹0</div></div>
+      <div class="sc"><small>Total Purchase (कुल खरीद)</small><div id="stP">₹0</div></div>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="cat">💍 Catalogue</button>
+      <button class="tab" data-tab="girvi">🔒 Girvi Khata</button>
+      <button class="tab" data-tab="sales">🧾 Sale / Purchase</button>
+      <button class="tab" data-tab="cust">👥 Customer Search</button>
+    </nav>
+  </div>
+
+  <section id="cat">
+    <div class="chips" id="chips"></div>
+    <div class="box">
+      <h2>✨ Hamara Collection</h2>
+      <div class="pgrid" id="cGrid"></div>
+      <p class="spec" style="margin-top:12px">Sone-chandi ka bhav badalta rehta hai. Final price WhatsApp ya showroom par confirm karein.</p>
+    </div>
+  </section>
+
+  <section id="girvi" class="hide">
+    <form class="box" id="gForm">
+      <h2>+ Nayi Girvi Entry</h2>
+      <div class="fgrid">
+        <label>Customer Name<input id="gN" required></label>
+        <label>Mobile Number<input id="gPh" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" title="10 digit mobile number" required></label>
+        <label>Jewellery &amp; Weight<input id="gIt" required></label>
+        <label>Girvi Amount (₹)<input id="gAm" type="number" min="1" required></label>
+        <label>Byaaj % (per month)<input id="gRt" type="number" step="0.1" min="0" value="2" required></label>
+        <label>Date<input id="gDt" type="date" required></label>
+      </div>
+      <button class="btn">Save Girvi Record</button>
+    </form>
+    <div class="box tw">
+      <h2>Girvi Register (automatic byaaj)</h2>
+      <table><thead><tr><th>Customer</th><th>Item</th><th>Principal</th><th>Date &amp; Rate</th><th>Byaaj + Total</th><th>Action</th></tr></thead><tbody id="gL"></tbody></table>
+    </div>
+  </section>
+
+  <section id="sales" class="hide">
+    <form class="box" id="sForm">
+      <h2>+ Naya Sale / Purchase Bill</h2>
+      <div class="fgrid">
+        <label>Type<select id="sTp"><option value="Retail Sale">Retail Sale (खुदरा बिक्री)</option><option value="Wholesale Sale">Wholesale Sale (थोक बिक्री)</option><option value="Purchase">Old Gold/Silver Purchase (खरीद)</option></select></label>
+        <label>Customer / Party Name<input id="sN" required></label>
+        <label>Mobile Number<input id="sPh" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" title="10 digit mobile number" required></label>
+        <label>Item &amp; Weight<input id="sIt" required></label>
+        <label>Bill Amount (₹)<input id="sAm" type="number" min="1" required></label>
+        <label>Date<input id="sDt" type="date" required></label>
+      </div>
+      <button class="btn">Save Bill Record</button>
+    </form>
+    <div class="box tw">
+      <h2>Sale &amp; Purchase Register</h2>
+      <table><thead><tr><th>Type</th><th>Customer</th><th>Item</th><th>Amount</th><th>Date</th><th>Action</th></tr></thead><tbody id="sL"></tbody></table>
+    </div>
+  </section>
+
+  <section id="cust" class="hide">
+    <div class="box">
+      <h2>Customer History</h2>
+      <input id="qS" placeholder="Naam ya mobile number likhein...">
+      <div id="cR" style="margin-top:10px"></div>
+    </div>
+    <div class="box">
+      <h2>Data Backup</h2>
+      <p class="spec">Data sirf isi phone/computer ke browser mein save hota hai. Roz backup download karein.</p>
+      <button class="btn" id="bkBtn">⬇️ Backup Download</button>
+      <label style="margin-top:10px">Backup wapas laayein<input type="file" id="rsFile" accept=".json"></label>
+    </div>
+  </section>
+
+  <footer class="ftr">
+    Happy Jewellers • Pawapuri Jal Mandir Rd, Pawapuri Bazar, Bihar 803115<br>
+    WhatsApp: +91 62047 39784<br>
+    <button class="link" id="ownerBtn">Owner Login</button>
+  </footer>
+</main>
+
+<a class="float" id="floatWa" target="_blank" rel="noopener">💬 WhatsApp</a>
+
 <script>
-const SHOP_WA="916204739784";
-const catData=[
-{n:"Ladies Wedding Rings",s:"Traditional Ring • 18k750 Gold (Retail/Wholesale)",p:"43,555",m:"50,000"},
-{n:"18k Gold Ring",s:"18k750 Gold Purity • Well Finished",p:"23,333",m:"25,000"},
-{n:"Half Set Necklace",s:"Exquisite 18k750 Gold Necklace",p:"1,17,990",m:"1,19,900"},
-{n:"Long Set (Rani Haar)",s:"Pure 18k Gold Bridal Long Set",p:"2,29,999",m:"2,31,990"},
-{n:"MD Jhumka",s:"Traditional 18k750 Gold Jhumka",p:"87,999",m:"89,999"},
-{n:"Brijbali Earrings",s:"18k Pure Gold Designer Brijbali",p:"64,990",m:"65,990"},
-{n:"Gold Pendant",s:"Indian Handmade 18k Gold Pendant",p:"49,990",m:"51,990"},
-{n:"Silver Bracelets & Chunaoti",s:"Pure Fine Silver Collection",p:"1,999",m:"2,500"}
+const SHOP_WA = "916204739784";
+
+/* Product ki photo lagani ho to img mein file ka naam likhein, jaise img:"ring1.jpg"
+   aur wo photo GitHub repo mein index.html ke saath upload karein. */
+const catData = [
+  {c:"Rings",    n:"Ladies Wedding Ring",     s:"Traditional ring • 18k750 Gold",  p:43555,  m:50000,  i:"💍", img:""},
+  {c:"Rings",    n:"18k Gold Ring",           s:"18k750 purity • Well finished",   p:23333,  m:25000,  i:"💍", img:""},
+  {c:"Necklace", n:"Half Set Necklace",       s:"18k750 Gold necklace",            p:117990, m:119900, i:"📿", img:""},
+  {c:"Necklace", n:"Long Set (Rani Haar)",    s:"18k Gold bridal long set",        p:229999, m:231990, i:"👑", img:""},
+  {c:"Earrings", n:"MD Jhumka",               s:"Traditional 18k750 Gold jhumka",  p:87999,  m:89999,  i:"✨", img:""},
+  {c:"Earrings", n:"Brijbali Earrings",       s:"18k Gold designer brijbali",      p:64990,  m:65990,  i:"✨", img:""},
+  {c:"Pendant",  n:"Gold Pendant",            s:"Handmade 18k Gold pendant",       p:49990,  m:51990,  i:"🔶", img:""},
+  {c:"Silver",   n:"Silver Bracelet & Chunaoti", s:"Pure fine silver collection",  p:1999,   m:2500,   i:"⚪", img:""}
 ];
-let gv=JSON.parse(localStorage.getItem('hj_g'))||[{id:1,n:'Rakesh Kumar',ph:'9835011223',it:'18k Gold Chain (14g)',am:40000,rt:2,dt:'2026-09-20',st:'Active'},{id:2,n:'Pooja Devi',ph:'9123498765',it:'Silver Payal (150g)',am:9000,rt:2,dt:'2026-11-05',st:'Active'}];
-let sl=JSON.parse(localStorage.getItem('hj_s'))||[{id:1,tp:'Retail Sale',n:'Neha Singh',ph:'9934055667',it:'Ladies Wedding Ring 18k750',am:43555,dt:'2026-12-25'},{id:2,tp:'Purchase',n:'Suresh Prasad',ph:'9801122334',it:'Old Gold Ring (6g)',am:38000,dt:'2026-12-24'}];
-gDt.valueAsDate=new Date();sDt.valueAsDate=new Date();
-function st(id,b){['cat','girvi','sales','cust'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(id).classList.remove('hide');document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active')}
-function ci(a,r,d){const dy=Math.max(1,Math.floor((new Date()-new Date(d))/864e5));const it=Math.round((a*(r/100)/30)*dy);return{dy,it,tot:a+it}}
-function addG(){if(!gN.value||!gAm.value)return alert('Enter Name & Amount');gv.unshift({id:Date.now(),n:gN.value,ph:gPh.value,it:gIt.value,am:+gAm.value,rt:+gRt.value,dt:gDt.value,st:'Active'});localStorage.setItem('hj_g',JSON.stringify(gv));gN.value=gPh.value=gIt.value=gAm.value='';ren()}
-function relG(id){gv=gv.map(x=>x.id===id?{...x,st:'Released'}:x);localStorage.setItem('hj_g',JSON.stringify(gv));ren()}
-function addS(){if(!sN.value||!sAm.value)return alert('Enter Name & Amount');sl.unshift({id:Date.now(),tp:sTp.value,n:sN.value,ph:sPh.value,it:sIt.value,am:+sAm.value,dt:sDt.value});localStorage.setItem('hj_s',JSON.stringify(sl));sN.value=sPh.value=sIt.value=sAm.value='';ren()}
-function ren(){
-cGrid.innerHTML=catData.map(p=>`<div class="pcard"><div><h4>${p.n}</h4><div class="spec">${p.s}</div><div><span class="pprice">₹${p.p}</span><span class="mrp">₹${p.m}</span></div></div><a class="btn-wa" target="_blank" href="https://wa.me{SHOP_WA}?text=${encodeURIComponent('Namaste Arya Ji (Happy Jewellers, Pawapuri), I want to enquire/order: '+p.n+' - ₹'+p.p)}">Order on WhatsApp</a></div>`).join('');
-let tg=0,ti=0,ts=0,tp=0;gL.innerHTML='';
-gv.forEach(g=>{const c=ci(g.am,g.rt,g.dt);if(g.st==='Active'){tg+=g.am;ti+=c.it}
-gL.innerHTML+=`<tr><td><b>${g.n}</b><br><small>${g.ph}</small></td><td>${g.it}</td><td>₹${g.am.toLocaleString()}</td><td>${g.dt}<br><small>${g.rt}%/m (${c.dy}d)</small></td><td>+₹${c.it}<br><b style="color:#22c55e">₹${c.tot.toLocaleString()}</b></td><td><span class="${g.st==='Active'?'bact':'bcls'}">${g.st}</span><br><a class="btn-wa" target="_blank" href="https://wa.me{g.ph}?text=${encodeURIComponent('Namaste '+g.n+', Happy Jewellers Pawapuri Girvi Total Due: ₹'+c.tot)}">WA</a>${g.st==='Active'?`<button class="btn-rel" onclick="relG(${g.id})">Release</button>`:''}</td></tr>`});
-sL.innerHTML='';
-sl.forEach(s=>{if(s.tp.includes('Sale'))ts+=s.am;else tp+=s.am;
-sL.innerHTML+=`<tr><td><b>${s.tp}</b></td><td>${s.n}<br><small>${s.ph}</small></td><td>${s.it}</td><td>₹${s.am.toLocaleString()}</td><td>${s.dt}</td><td><a class="btn-wa" style="margin-top:0" target="_blank" href="https://wa.me{s.ph}?text=${encodeURIComponent('Happy Jewellers Pawapuri Receipt: '+s.tp+' '+s.it+' ₹'+s.am)}">Send Bill</a></td></tr>`});
-stG.innerText='₹'+tg.toLocaleString();stI.innerText='₹'+ti.toLocaleString();stS.innerText='₹'+ts.toLocaleString();stP.innerText='₹'+tp.toLocaleString();
-const q=qS.value.toLowerCase();cR.innerHTML=`<p>Girvi Records: <b>${gv.filter(x=>x.n.toLowerCase().includes(q)||x.ph.includes(q)).length}</b> | Bills: <b>${sl.filter(x=>x.n.toLowerCase().includes(q)||x.ph.includes(q)).length}</b></p>`;
+
+const $ = id => document.getElementById(id);
+const inr = v => '₹' + Number(v).toLocaleString('en-IN');
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function waLink(phone, text){
+  let d = String(phone).replace(/\D/g, '');
+  if (d.length === 10) d = '91' + d;
+  return 'https://wa.me/' + d + '?text=' + encodeURIComponent(text);
 }
-ren();
+
+function load(key){
+  try { return JSON.parse(localStorage.getItem(key)) || []; }
+  catch (e) { return []; }
+}
+let gv = load('hj_g'), sl = load('hj_s');
+function save(){
+  try {
+    localStorage.setItem('hj_g', JSON.stringify(gv));
+    localStorage.setItem('hj_s', JSON.stringify(sl));
+  } catch (e) { alert('Data save nahi hua! Browser storage check karein.'); }
+}
+
+function today(){
+  const d = new Date();
+  return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+function calc(g){
+  const end = g.rd || today();
+  const days = Math.max(1, Math.round((new Date(end) - new Date(g.dt)) / 864e5));
+  const it = Math.round(g.am * (g.rt / 100) / 30 * days);
+  return {days, it, tot: g.am + it};
+}
+
+/* ---------- Catalogue ---------- */
+let cat = 'All';
+function renderCatalogue(){
+  const cats = ['All', ...new Set(catData.map(p => p.c))];
+  $('chips').innerHTML = cats.map(c => `<button class="chip ${c === cat ? 'active' : ''}" data-cat="${c}">${c}</button>`).join('');
+  $('cGrid').innerHTML = catData.filter(p => cat === 'All' || p.c === cat).map(p => `
+    <article class="pcard">
+      <div class="pimg">${p.img ? `<img src="${p.img}" alt="${p.n}" loading="lazy">` : p.i}</div>
+      <div class="pbody">
+        <h3>${p.n}</h3>
+        <div class="spec">${p.s}</div>
+        <div><span class="pprice">${inr(p.p)}</span><span class="mrp">${inr(p.m)}</span></div>
+        <a class="btn-wa" target="_blank" rel="noopener" href="${waLink(SHOP_WA, `Namaste Arya Ji (Happy Jewellers), mujhe ye item chahiye: ${p.n} - ${inr(p.p)}`)}">Order on WhatsApp</a>
+      </div>
+    </article>`).join('');
+}
+
+/* ---------- Khata ---------- */
+function renderKhata(){
+  let tg = 0, ti = 0, ts = 0, tp = 0;
+
+  $('gL').innerHTML = gv.map(g => {
+    const c = calc(g), on = g.st === 'Active';
+    if (on) { tg += g.am; ti += c.it; }
+    const msg = `Namaste ${g.n}, Happy Jewellers Pawapuri. Girvi: ${g.it}. Total due: ${inr(c.tot)}`;
+    return `<tr>
+      <td><b>${esc(g.n)}</b><br><small>${esc(g.ph)}</small></td>
+      <td>${esc(g.it)}</td>
+      <td>${inr(g.am)}</td>
+      <td>${esc(g.dt)}<br><small>${esc(g.rt)}%/month (${c.days} din)</small></td>
+      <td>+${inr(c.it)}<br><b style="color:#4ade80">${inr(c.tot)}</b></td>
+      <td><span class="${on ? 'bact' : 'bcls'}">${on ? 'Active' : 'Released'}</span><br>
+        ${on ? `<a class="btn-sm" target="_blank" rel="noopener" href="${waLink(g.ph, msg)}">WhatsApp</a>
+        <button class="btn-sm" data-rel="${Number(g.id)}">Release</button>` : ''}
+        <button class="btn-sm btn-del" data-delg="${Number(g.id)}">Delete</button></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="6">Abhi koi girvi record nahi hai.</td></tr>';
+
+  $('sL').innerHTML = sl.map(s => {
+    if (s.tp.includes('Sale')) ts += s.am; else tp += s.am;
+    const msg = `Happy Jewellers Pawapuri Receipt\n${s.tp}: ${s.it}\nAmount: ${inr(s.am)}\nDate: ${s.dt}`;
+    return `<tr>
+      <td><b>${esc(s.tp)}</b></td>
+      <td>${esc(s.n)}<br><small>${esc(s.ph)}</small></td>
+      <td>${esc(s.it)}</td><td>${inr(s.am)}</td><td>${esc(s.dt)}</td>
+      <td><a class="btn-sm" target="_blank" rel="noopener" href="${waLink(s.ph, msg)}">Send Bill</a>
+        <button class="btn-sm btn-del" data-dels="${Number(s.id)}">Delete</button></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="6">Abhi koi bill nahi hai.</td></tr>';
+
+  $('stG').textContent = inr(tg);
+  $('stI').textContent = inr(ti);
+  $('stS').textContent = inr(ts);
+  $('stP').textContent = inr(tp);
+  renderSearch();
+}
+
+function renderSearch(){
+  const q = $('qS').value.trim().toLowerCase();
+  if (!q) { $('cR').innerHTML = ''; return; }
+  const hit = x => String(x.n).toLowerCase().includes(q) || String(x.ph).includes(q);
+  const rows = [
+    ...gv.filter(hit).map(g => `<p>🔒 ${esc(g.n)} • ${esc(g.it)} • ${inr(g.am)} • Total ${inr(calc(g).tot)} • ${esc(g.st)}</p>`),
+    ...sl.filter(hit).map(s => `<p>🧾 ${esc(s.n)} • ${esc(s.tp)} • ${esc(s.it)} • ${inr(s.am)} • ${esc(s.dt)}</p>`)
+  ];
+  $('cR').innerHTML = rows.join('') || '<p>Koi record nahi mila.</p>';
+}
+
+/* ---------- Actions ---------- */
+function showTab(id){
+  ['cat','girvi','sales','cust'].forEach(x => $(x).classList.toggle('hide', x !== id));
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const d = b.dataset;
+  if (d.tab) showTab(d.tab);
+  if (d.cat) { cat = d.cat; renderCatalogue(); }
+  if (d.rel && confirm('Kya ye girvi release karni hai?')) {
+    gv = gv.map(x => x.id === +d.rel ? {...x, st:'Released', rd: today()} : x); save(); renderKhata();
+  }
+  if (d.delg && confirm('Ye girvi record hamesha ke liye delete karein?')) {
+    gv = gv.filter(x => x.id !== +d.delg); save(); renderKhata();
+  }
+  if (d.dels && confirm('Ye bill hamesha ke liye delete karein?')) {
+    sl = sl.filter(x => x.id !== +d.dels); save(); renderKhata();
+  }
+});
+
+$('gForm').addEventListener('submit', e => {
+  e.preventDefault();
+  gv.unshift({id:Date.now(), n:$('gN').value.trim(), ph:$('gPh').value, it:$('gIt').value.trim(), am:+$('gAm').value, rt:+$('gRt').value, dt:$('gDt').value, st:'Active'});
+  save(); e.target.reset(); $('gDt').value = today(); renderKhata();
+});
+
+$('sForm').addEventListener('submit', e => {
+  e.preventDefault();
+  sl.unshift({id:Date.now(), tp:$('sTp').value, n:$('sN').value.trim(), ph:$('sPh').value, it:$('sIt').value.trim(), am:+$('sAm').value, dt:$('sDt').value});
+  save(); e.target.reset(); $('sDt').value = today(); renderKhata();
+});
+
+$('qS').addEventListener('input', renderSearch);
+
+$('bkBtn').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({girvi:gv, sales:sl})], {type:'application/json'}));
+  a.download = 'happy-jewellers-backup-' + today() + '.json';
+  a.click();
+});
+
+$('rsFile').addEventListener('change', async e => {
+  try {
+    const d = JSON.parse(await e.target.files[0].text());
+    if (!Array.isArray(d.girvi) || !Array.isArray(d.sales)) throw 0;
+    if (confirm('Abhi ka data hat kar backup wala data aa jayega. Theek hai?')) {
+      gv = d.girvi; sl = d.sales; save(); renderKhata();
+    }
+  } catch (err) { alert('Ye sahi backup file nahi hai.'); }
+  e.target.value = '';
+});
+
+/* ---------- Owner login (PIN sirf is device par save hota hai) ---------- */
+function setOwner(on){
+  $('ownerArea').classList.toggle('hide', !on);
+  $('floatWa').classList.toggle('hide', on);
+  $('ownerBtn').textContent = on ? 'Logout' : 'Owner Login';
+  if (!on) showTab('cat');
+}
+$('ownerBtn').addEventListener('click', () => {
+  if (!$('ownerArea').classList.contains('hide')) return setOwner(false);
+  const saved = localStorage.getItem('hj_pin');
+  const pin = prompt(saved ? 'Apna PIN daalein' : 'Pehli baar: naya 4+ digit PIN banayein');
+  if (pin === null) return;
+  if (!saved) {
+    if (!/^\d{4,}$/.test(pin)) return alert('Kam se kam 4 number daalein.');
+    localStorage.setItem('hj_pin', pin);
+  } else if (pin !== saved) return alert('Galat PIN');
+  setOwner(true);
+  window.scrollTo(0, 0);
+});
+
+$('floatWa').href = waLink(SHOP_WA, 'Namaste Happy Jewellers, mujhe jewellery ke baare mein jaankari chahiye.');
+$('gDt').value = $('sDt').value = today();
+renderCatalogue();
+renderKhata();
 </script>
 </body>
 </html>
