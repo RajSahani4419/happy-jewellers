@@ -86,3 +86,7 @@ sL.innerHTML='';
 sl.forEach(s=>{if(s.tp==='Sale')ts+=s.am;else tp+=s.am;
 sL.innerHTML+=`<tr><td><b>${s.tp}</b></td><td>${s.n}<br><small>${s.ph}</small></td><td>${s.it}</td><td>₹${s.am.toLocaleString()}</td><td>${s.dt}</td><td><a class="btn-wa" style="margin-top:0" target="_blank" href="https://wa.me{s.ph}?text=${encodeURIComponent('Happy Jewellers Receipt: '+s.tp+' '+s.it+' ₹'+s.am)}">Send Bill</a></td></tr>`});
 stG.innerText='₹'+tg.toLocaleString();stI.innerText='₹'+ti.toLocaleString();stS.innerText='₹'+ts.toLocaleString();stP.innerText='₹'+tp.toLocaleString();
+const q=qS.value.toLowerCase();cR.innerHTML=`<p>Girvi Records: <b>${gv.filter(x=>x.n.toLowerCase().includes(q)||x.ph.includes(q)).length}</b> | Bills: <b>${sl.filter(x=>x.n.toLowerCase().includes(q)||x.ph.includes(q)).length}</b></p>`;
+}
+ren();
+</script></body></html>
