@@ -1,0 +1,169 @@
+html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#b45309" />
+  <title>Happy Jewellers | Digital Showroom, Girvi &amp; Billing App</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; padding-bottom: 40px; }
+    .hdr { background: linear-gradient(135deg, #92400e, #d97706); padding: 18px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
+    .hdr h1 { font-size: 1.35rem; color: #fff; letter-spacing: 0.5px; }
+    .hdr p { font-size: 0.82rem; color: #fef3c7; }
+    .owner-tag { background: rgba(15,23,42,0.75); color: #fbbf24; padding: 6px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; }
+    .wrap { max-width: 1050px; margin: auto; padding: 14px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .scard { background: #1e293b; padding: 14px; border-radius: 10px; border-left: 4px solid #f59e0b; }
+    .scard small { color: #94a3b8; font-size: 0.76rem; display: block; }
+    .scard div { font-size: 1.25rem; font-weight: 800; color: #fbbf24; margin-top: 4px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 4px; }
+    .tab { padding: 10px 16px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #cbd5e1; font-weight: 600; cursor: pointer; white-space: nowrap; font-size: 0.9rem; }
+    .tab.active { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+    .box { background: #1e293b; padding: 16px; border-radius: 12px; margin-bottom: 16px; border: 1px solid #334155; }
+    .box h3 { color: #fbbf24; margin-bottom: 10px; font-size: 1.05rem; }
+    .pgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .pcard { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+    .pcard h4 { color: #fff; font-size: 1rem; margin-bottom: 4px; }
+    .pcard .spec { color: #94a3b8; font-size: 0.82rem; margin-bottom: 8px; }
+    .pcard .pprice { color: #22c55e; font-size: 1.15rem; font-weight: 700; }
+    .pcard .mrp { color: #64748b; text-decoration: line-through; font-size: 0.82rem; margin-left: 6px; }
+    .fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; }
+    input, select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 0.9rem; }
+    .btn { background: #22c55e; color: #052e16; border: none; padding: 11px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 12px; width: 100%; font-size: 0.95rem; }
+    .btn-wa { background: #25d366; color: #fff; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-size: 0.8rem; font-weight: 600; display: inline-block; text-align: center; margin-top: 10px; }
+    .btn-rel { background: #38bdf8; color: #0f172a; border: none; padding: 5px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; cursor: pointer; margin-left: 4px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.85rem; }
+    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid #334155; }
+    th { color: #fbbf24; }
+    .badge-act { background: #166534; color: #bbf7d0; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; }
+    .badge-cls { background: #334155; color: #94a3b8; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; }
+    .hide { display: none; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <div>
+      <h1>💎 Happy Jewellers</h1>
+      <p>Jewells that makes you smile 😊 • Amit Verma</p>
+    </div>
+    <span class="owner-tag">Digital Showroom &amp; Khata System</span>
+  </div>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="scard"><small>Active Girvi (गिरवी मूलधन)</small><div id="stGirvi">₹0</div></div>
+      <div class="scard"><small>Accrued Interest (कुल ब्याज)</small><div id="stInt">₹0</div></div>
+      <div class="scard"><small>Total Sales (कुल बिक्री)</small><div id="stSale">₹0</div></div>
+      <div class="scard"><small>Total Purchase (कुल खरीद)</small><div id="stPur">₹0</div></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('cat', this)">💍 Digital Catalogue</button>
+      <button class="tab" onclick="showTab('girvi', this)">🔒 Girvi Khata (गिरवी)</button>
+      <button class="tab" onclick="showTab('sales', this)">🧾 Sale / Purchase</button>
+      <button class="tab" onclick="showTab('cust', this)">👥 Customer Search</button>
+    </div>
+
+    <!-- TAB 1: DIGITAL CATALOGUE -->
+    <div id="cat">
+      <div class="box">
+        <h3>✨ Happy Jewellers – Live Customer Catalogue</h3>
+        <div class="pgrid" id="catGrid"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: GIRVI KHATA -->
+    <div id="girvi" class="hide">
+      <div class="box">
+        <h3>+ New Girvi Entry (नई गिरवी जमा करें)</h3>
+        <div class="fgrid">
+          <input id="gName" placeholder="Customer Name (ग्राहक का नाम)" />
+          <input id="gPhone" placeholder="Mobile Number" />
+          <input id="gItem" placeholder="Jewellery &amp; Weight (e.g. 18k Gold Ring 6g)" />
+          <input id="gAmt" type="number" placeholder="Girvi Amount (₹)" />
+          <input id="gRate" type="number" step="0.1" value="2" placeholder="Monthly Interest %" />
+          <input id="gDate" type="date" />
+        </div>
+        <button class="btn" onclick="addGirvi()">Save Girvi Record</button>
+      </div>
+      <div class="box" style="overflow-x:auto;">
+        <h3>Girvi Register (ऑटोमैटिक ब्याज हिसाब)</h3>
+        <table>
+          <thead><tr><th>Customer</th><th>Item</th><th>Principal</th><th>Date &amp; Rate</th><th>Interest + Total</th><th>Action</th></tr></thead>
+          <tbody id="gList"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: SALE & PURCHASE -->
+    <div id="sales" class="hide">
+      <div class="box">
+        <h3>+ New Sale / Purchase Entry</h3>
+        <div class="fgrid">
+          <select id="sType">
+            <option value="Sale">Sale (बिक्री बिल)</option>
+            <option value="Purchase">Purchase (पुरानी खरीद)</option>
+          </select>
+          <input id="sName" placeholder="Customer Name" />
+          <input id="sPhone" placeholder="Mobile Number" />
+          <input id="sItem" placeholder="Item &amp; Purity (e.g. Half Set 18k750)" />
+          <input id="sAmt" type="number" placeholder="Bill Amount (₹)" />
+          <input id="sDate" type="date" />
+        </div>
+        <button class="btn" onclick="addSale()">Save Bill Record</button>
+      </div>
+      <div class="box" style="overflow-x:auto;">
+        <h3>Sale &amp; Purchase Register</h3>
+        <table>
+          <thead><tr><th>Type</th><th>Customer</th><th>Item</th><th>Amount</th><th>Date</th><th>Receipt</th></tr></thead>
+          <tbody id="sList"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 4: CUSTOMER SEARCH -->
+    <div id="cust" class="hide">
+      <div class="box">
+        <h3>Search Customer Record (नाम या मोबाइल से खोजें)</h3>
+        <input id="qSearch" oninput="renderAll()" placeholder="Type Customer Name or Mobile..." />
+        <div id="cRes" style="margin-top:12px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const catalogue = [
+      { name: "Ladies Wedding Rings", spec: "Traditional Ring • 18k750 Gold", price: "43,555", mrp: "50,000" },
+      { name: "18k Gold Ring", spec: "18k750 Gold Purity • Well Finished", price: "23,333", mrp: "25,000" },
+      { name: "Half Set Necklace", spec: "Exquisite 18k750 Gold Necklace", price: "1,17,990", mrp: "1,19,900" },
+      { name: "Long Set (Rani Haar)", spec: "Pure 18k Gold Bridal Long Set", price: "2,29,999", mrp: "2,31,990" },
+      { name: "MD Jhumka", spec: "Traditional 18k750 Gold Jhumka", price: "87,999", mrp: "89,999" },
+      { name: "Brijbali Earrings", spec: "18k Pure Gold Designer Brijbali", price: "64,990", mrp: "65,990" },
+      { name: "Gold Pendant", spec: "Indian Handmade 18k Gold Pendant", price: "49,990", mrp: "51,990" },
+      { name: "Pure Silver Bracelets & Chunaoti", spec: "Pure Fine Silver Collection", price: "1,999", mrp: "2,500" }
+    ];
+
+    let girvis = JSON.parse(localStorage.getItem('hj_girvi')) || [
+      { id: 1, name: 'Rakesh Kumar', phone: '9835011223', item: '18k Gold Chain (14g)', amt: 40000, rate: 2, date: '2026-09-20', status: 'Active' },
+      { id: 2, name: 'Pooja Devi', phone: '9123498765', item: 'Silver Payal (150g)', amt: 9000, rate: 2, date: '2026-11-05', status: 'Active' }
+    ];
+    let sales = JSON.parse(localStorage.getItem('hj_sales')) || [
+      { id: 1, type: 'Sale', name: 'Neha Singh', phone: '9934055667', item: 'Ladies Wedding Ring 18k750', amt: 43555, date: '2026-12-25' },
+      { id: 2, type: 'Purchase', name: 'Suresh Prasad', phone: '9801122334', item: 'Old Gold Ring (6g)', amt: 38000, date: '2026-12-24' }
+    ];
+
+    document.getElementById('gDate').valueAsDate = new Date();
+    document.getElementById('sDate').valueAsDate = new Date();
+
+    function showTab(id, btn) {
+      ['cat', 'girvi', 'sales', 'cust'].forEach(t => document.getElementById(t).classList.add('hide'));
+      document.getElementById(id).classList.remove('hide');
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function calcInt(amt, rate, dateStr) {
+      const days = Math.max(1, Math.floor((new Date() - new Date(dateStr)) / (1000 * 60 * 60 * 24)));
+Use code with caution.
